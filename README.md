@@ -1,5 +1,5 @@
-Scenario : To Safeguard the connection info to connect to Redis.
-Initially : localsettings.json contains:
+Scenario : To Safeguard the connection info to connect to Redis. <br>
+Initially : localsettings.json contains: <br>
 ```
 {
     "IsEncrypted": false,
@@ -13,7 +13,7 @@ Initially : localsettings.json contains:
     }
 }
 ```
-These Configurations are picked-up in Program.cs file through code as:
+These Configurations are picked-up in Program.cs file through code as: <br>
 ```
 builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
     ConnectionMultiplexer.Connect(new ConfigurationOptions{
