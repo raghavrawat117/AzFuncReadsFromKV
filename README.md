@@ -24,3 +24,4 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
             }) 
     );
 ```
+The problem is code is less cohesive and binding is a problem.
