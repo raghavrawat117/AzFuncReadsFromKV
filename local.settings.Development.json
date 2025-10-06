@@ -1,0 +1,11 @@
+{
+    "IsEncrypted": false,
+    "Values": {
+        "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+        "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+        "RedisConfig:Endpoint": "<redis-endpoint>",
+        "RedisConfig:Port": 12345,
+        "RedisConfig:User": "<username>",
+        "RedisConfig:Password": "<password>"
+    }
+}
