@@ -1,4 +1,5 @@
-Scenario : To Safeguard the connection info to connect to Redis. <br>
+### Scenario : To Safeguard the connection info to connect to Redis. <br>
+### V1 : Basic Pickup of config
 Initially : localsettings.json contains: <br>
 ```
 {
@@ -25,3 +26,20 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
     );
 ```
 The problem is code is less cohesive and binding is a problem.
+
+### V2 : Binding the configuration using IOptions Pattern
+Using the NuGet package `Microsoft.Extensions.Options` <br> 
+```
+builder.Services.Configure<RedisConfig>(builder.Configuration.GetSection("RedisConfig"));
+
+builder.Services.AddSingleton<IConnectionMultiplexer>(sp =>
+{
+    var redisOptions = sp.GetRequiredService<IOptions<RedisConfig>>().Value;
+    return ConnectionMultiplexer.Connect(new ConfigurationOptions
+    {
+        EndPoints = { { redisOptions.Endpoint, redisOptions.Port } } ,
+        User = redisOptions.User,
+        Password = redisOptions.Password
+    });})
+``` 
+The Configuration is binded to the strongly typed class.
