@@ -3,9 +3,13 @@
     "Values": {
         "AzureWebJobsStorage": "UseDevelopmentStorage=true",
         "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
-        "RedisConfig:Endpoint": "<redis-endpoint>",
+        "RedisConfig:Endpoint": "<redis-endpoint> {Not Needed if KeyVault is in use}",
         "RedisConfig:Port": 12345,
-        "RedisConfig:User": "<username>",
-        "RedisConfig:Password": "<password>"
+        "RedisConfig:User": "<username> {Not Needed if KeyVault is in use}",
+        "RedisConfig:Password": "<password> {Not Needed if KeyVault is in use}",
+        "AzureConfig:TenantId": "Subscription ID and Tenant ID are same for single tenant => az account show --query tenantId -o tsv",
+        "AzureConfig:ClientId": "Present in Service Principal Application ID",
+        "AzureConfig:ClientSecret": "Present at time of Creating Service Principal",
+        "AzureConfig:KeyVaultUrl": "KV URL. (Remember to add these in Azure Cloud FA Settings else error)"
     }
 }
